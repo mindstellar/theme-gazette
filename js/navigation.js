@@ -1,9 +1,46 @@
 (() => {
     'use strict';
 
+    function setupTheme(button) {
+        const root = document.documentElement;
+        const device = window.matchMedia('(prefers-color-scheme: dark)');
+        function update() {
+            const mode = root.dataset.theme;
+            const dark = mode === 'dark' || (mode === 'auto' && device.matches);
+            button.dataset.next = dark ? 'light' : 'dark';
+            button.title = dark ? button.dataset.light : button.dataset.dark;
+            button.setAttribute('aria-label', button.title);
+        }
+        update();
+        button.hidden = false;
+        device.addEventListener('change', update);
+        window.addEventListener('pageshow', event => {
+            if (!event.persisted) return;
+            try {
+                const saved = localStorage.getItem('gazette-theme');
+                if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+            } catch {
+                // Keep the current mode.
+            }
+            update();
+        });
+        button.addEventListener('click', () => {
+            root.dataset.theme = button.dataset.next;
+            update();
+            try {
+                localStorage.setItem('gazette-theme', root.dataset.theme);
+            } catch {
+                // The switch still works on this page when storage is blocked.
+            }
+        });
+    }
+
     function setupNavigation() {
         const mast = document.querySelector('.gz-mast');
         if (!mast) return;
+
+        const theme = mast.querySelector('.gz-theme');
+        if (theme) setupTheme(theme);
 
         const main = mast.querySelector('.gz-navigation');
         const mobile = window.matchMedia('(max-width: 760px)');

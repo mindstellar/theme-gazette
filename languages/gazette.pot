@@ -5,7 +5,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Gazette 1.0.0\n"
+"Project-Id-Version: Gazette 1.0.1\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-12 08:53+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -95,7 +95,7 @@ msgstr ""
 msgid "Guest account links"
 msgstr ""
 
-#: common/header.php:25 inc/menus.php:15
+#: common/header.php:48 inc/menus.php:15
 msgid "Guest header"
 msgstr ""
 
@@ -131,7 +131,7 @@ msgstr ""
 msgid "Listing photo width"
 msgstr ""
 
-#: common/header.php:19 inc/menus.php:10
+#: common/header.php:28 inc/menus.php:10
 msgid "Main menu"
 msgstr ""
 
@@ -184,12 +184,20 @@ msgstr ""
 msgid "Signed-in account links"
 msgstr ""
 
-#: common/header.php:23 inc/menus.php:18
+#: common/header.php:46 inc/menus.php:18
 msgid "Signed-in header"
 msgstr ""
 
-#: common/header.php:15
+#: common/header.php:24
 msgid "Skip to content"
+msgstr ""
+
+#: common/header.php:32
+msgid "Switch to dark mode"
+msgstr ""
+
+#: common/header.php:33
+msgid "Switch to light mode"
 msgstr ""
 
 #: sections/cover.php:9

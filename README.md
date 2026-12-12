@@ -30,6 +30,7 @@ For a manual install, put the two themes in `oc-content/themes/storefront/` and 
 
 - Choose compact columns for text-heavy ads or a photo gallery for visual listings.
 - Ads without photos use the full column.
+- Use the moon or sun in the header to switch between light and dark mode. The browser remembers your choice.
 - Buyers who need to sign in to contact a seller return to the same ad.
 - Sellers can edit their ads and manage photos from their listings.
 

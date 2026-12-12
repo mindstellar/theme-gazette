@@ -126,6 +126,21 @@
 .gazette .sf-logo::before { display: none; }
 .gz-brand :is(img, svg) { display: block; width: auto; height: 40px; max-width: min(32vw, 14rem); object-fit: contain; }
 .gz-actions { margin-inline-start: auto; gap: 1rem; }
+.gz-theme:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+.gz-theme:is(:hover, :focus-visible) { background: var(--color-neutral-200); color: var(--color-accent-ink); }
+.gazette .gz-theme:focus-visible { outline-offset: -3px; }
+.gz-theme[data-next="dark"] .gz-sun, .gz-theme[data-next="light"] .gz-moon { display: none; }
 .gz-user-icon { display: none; }
 .gz-inbox { gap: .35rem; position: relative; }
 .gz-inbox .oe-unread { background: var(--press); color: white; border-radius: 1rem; padding: .1rem .35rem; font-size: .75rem; }
@@ -364,7 +379,7 @@
 }
 
 @media (max-width: 360px) {
-    .gz-bar { column-gap: 0; }
+    .gz-bar, .gz-actions { column-gap: 0; }
     .gz-actions .gz-post { padding-inline: .45rem; font-size: .82rem; }
     .gz-inbox, .gz-actions a:has(.gz-user-icon) { inline-size: 38px; }
 }
