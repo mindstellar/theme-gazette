@@ -1,0 +1,213 @@
+# Translations template for Gazette.
+# Copyright (C) 2026 Mindstellar
+# This file is distributed under the same license as the Gazette project.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Gazette 1.0.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-12 08:53+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#: sections/directory.php:7
+#, php-format
+msgid "%d listing"
+msgid_plural "%d listings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/customiser.php:31
+msgid "Above search results"
+msgstr ""
+
+#: inc/customiser.php:71
+msgid "Ad summaries"
+msgstr ""
+
+#: inc/customiser.php:65
+msgid "Appearance"
+msgstr ""
+
+#: inc/customiser.php:32
+msgid "Below listing details"
+msgstr ""
+
+#: sections/listings.php:10
+msgid "Browse all"
+msgstr ""
+
+#: sections/directory.php:2
+msgid "By category"
+msgstr ""
+
+#: inc/customiser.php:21
+msgid "Category directory"
+msgstr ""
+
+#: sections/cover.php:13
+msgid "City or town"
+msgstr ""
+
+#: inc/customiser.php:63
+msgid "Claret"
+msgstr ""
+
+#: inc/customiser.php:75
+msgid "Compact"
+msgstr ""
+
+#: inc/customiser.php:69
+msgid "Compact columns"
+msgstr ""
+
+#: inc/customiser.php:39
+msgid "Cover photograph"
+msgstr ""
+
+#: inc/customiser.php:66
+msgid "Dark"
+msgstr ""
+
+#: inc/customiser.php:62
+msgid "Edition colour"
+msgstr ""
+
+#: inc/customiser.php:23
+msgid "Featured listings"
+msgstr ""
+
+#: inc/customiser.php:68
+msgid "Front page listings"
+msgstr ""
+
+#: inc/customiser.php:30
+msgid "Gazette front page"
+msgstr ""
+
+#: inc/menus.php:24
+msgid "Guest account links"
+msgstr ""
+
+#: common/header.php:25 inc/menus.php:15
+msgid "Guest header"
+msgstr ""
+
+#: inc/customiser.php:75
+msgid "Half page"
+msgstr ""
+
+#: inc/customiser.php:37
+msgid "Heading"
+msgstr ""
+
+#: inc/customiser.php:78
+msgid "Hide"
+msgstr ""
+
+#: inc/customiser.php:72
+msgid "Hide descriptions"
+msgstr ""
+
+#: sections/cover.php:12
+msgid "Item or keyword"
+msgstr ""
+
+#: inc/customiser.php:22
+msgid "Latest listings"
+msgstr ""
+
+#: inc/customiser.php:66
+msgid "Light"
+msgstr ""
+
+#: inc/customiser.php:74
+msgid "Listing photo width"
+msgstr ""
+
+#: common/header.php:19 inc/menus.php:10
+msgid "Main menu"
+msgstr ""
+
+#: inc/menus.php:87
+#, php-format
+msgid "More under %s"
+msgstr ""
+
+#: inc/menus.php:19
+msgid "My account"
+msgstr ""
+
+#: main.php:12 sections/listings.php:18
+msgid "No listings yet."
+msgstr ""
+
+#: inc/customiser.php:63
+msgid "Ocean"
+msgstr ""
+
+#: inc/customiser.php:69
+msgid "Photo gallery"
+msgstr ""
+
+#: inc/customiser.php:63
+msgid "Pine"
+msgstr ""
+
+#: sections/listings.php:19
+msgid "Post the first listing"
+msgstr ""
+
+#: sections/cover.php:14
+msgid "Search"
+msgstr ""
+
+#: inc/customiser.php:20
+msgid "Search cover"
+msgstr ""
+
+#: inc/customiser.php:72
+msgid "Show descriptions"
+msgstr ""
+
+#: item.php:88
+msgid "Sign in to message seller"
+msgstr ""
+
+#: inc/menus.php:27
+msgid "Signed-in account links"
+msgstr ""
+
+#: common/header.php:23 inc/menus.php:18
+msgid "Signed-in header"
+msgstr ""
+
+#: common/header.php:15
+msgid "Skip to content"
+msgstr ""
+
+#: sections/cover.php:9
+msgid "The local classifieds."
+msgstr ""
+
+#: inc/customiser.php:66
+msgid "Use device setting"
+msgstr ""
+
+#: sections/cover.php:12
+msgid "What"
+msgstr ""
+
+#: sections/cover.php:13
+msgid "Where"
+msgstr ""
+
+#: inc/customiser.php:75
+msgid "Wide"
+msgstr ""
