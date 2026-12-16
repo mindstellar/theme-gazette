@@ -73,7 +73,7 @@ if ($can_contact) {
 </dialog>
 <script type="application/json" id="sf-gallery-data"><?php
     echo json_encode(array_map(static function ($p) {
-        return array('full' => $p['full'], 'large' => $p['large'], 'dl' => $p['dl']);
+        return array('full' => $p['full'], 'large' => $p['large'], 'srcset' => $p['srcset'], 'width' => $p['width'], 'height' => $p['height'], 'dl' => $p['dl']);
     }, $photos), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
 ?></script>
 <?php } ?>

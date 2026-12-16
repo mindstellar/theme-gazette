@@ -8,7 +8,7 @@ Author: Mindstellar
 Author URI: https://mindstellar.com
 Theme update URI: gazette
 Parent Theme: storefront
-Requires Shopclass: 7.1.8
+Requires Shopclass: 7.3.0
 Requires PHP: 8.2
 Modes: classifieds
 */

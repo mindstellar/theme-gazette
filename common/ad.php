@@ -18,7 +18,7 @@ $highlighted = !$premium && osc_item_is_highlighted();
 <li class="gz-ad<?php if ($photo) { echo ' gz-ad-photo'; } if ($highlighted) { echo ' gz-ad-highlight'; } ?>">
     <?php if ($photo) { ?>
         <a class="gz-ad-image" href="<?php echo osc_esc_html($url); ?>" tabindex="-1" aria-hidden="true">
-            <img loading="lazy" width="160" height="120" src="<?php echo osc_esc_html(osc_resource_thumbnail_url()); ?>" alt="">
+            <?php echo osc_resource_image(array('alt' => '', 'sizes' => '(max-width: 760px) 50vw, 300px')); ?>
         </a>
     <?php } ?>
     <div class="gz-ad-copy">
