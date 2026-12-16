@@ -61,7 +61,11 @@ if ($can_contact) {
 <?php if ($photos) { ?>
 <dialog class="sf-dialog sf-lightbox" id="sf-dialog-lightbox" aria-label="<?php echo osc_esc_html(__('Photo viewer', 'storefront')); ?>">
     <button type="button" class="sf-lightbox__btn sf-lightbox__close" data-dialog-close aria-label="<?php echo osc_esc_html(__('Close', 'storefront')); ?>"><?php echo storefront_icon('x', 20); ?></button>
-    <img src="<?php echo osc_esc_html($photos[0]['full']); ?>" class="sf-lightbox__img" data-lightbox-img alt="<?php echo osc_esc_html(osc_item_title()); ?>" />
+    <?php echo osc_resource_image(array(
+        'photo' => $photos[0]['row'], 'src' => 'original', 'alt' => $photos[0]['alt'],
+        'sizes' => '(min-width: 1146px) 1100px, 96vw', 'class' => 'sf-lightbox__img',
+        'attrs' => array('data-lightbox-img' => true),
+    )); ?>
     <?php if (count($photos) > 1) { ?>
     <button type="button" class="sf-lightbox__btn sf-lightbox__nav sf-lightbox__nav--prev" data-lightbox-step="-1" aria-label="<?php echo osc_esc_html(__('Previous photo', 'storefront')); ?>"><?php echo storefront_icon('chevron-left', 24); ?></button>
     <button type="button" class="sf-lightbox__btn sf-lightbox__nav sf-lightbox__nav--next" data-lightbox-step="1" aria-label="<?php echo osc_esc_html(__('Next photo', 'storefront')); ?>"><?php echo storefront_icon('chevron-right', 24); ?></button>
@@ -73,7 +77,7 @@ if ($can_contact) {
 </dialog>
 <script type="application/json" id="sf-gallery-data"><?php
     echo json_encode(array_map(static function ($p) {
-        return array('full' => $p['full'], 'large' => $p['large'], 'srcset' => $p['srcset'], 'width' => $p['width'], 'height' => $p['height'], 'dl' => $p['dl']);
+        return array('src' => $p['src'], 'srcset' => $p['srcset'], 'width' => $p['width'], 'height' => $p['height'], 'full' => $p['full'], 'dl' => $p['dl']);
     }, $photos), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);
 ?></script>
 <?php } ?>

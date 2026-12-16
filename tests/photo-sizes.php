@@ -6,89 +6,103 @@
  */
 
 /**
- * The listing card and the listing gallery print photos with every size in srcset, and the lightbox
- * data carries the same. Renders the real views on stub core functions.
- * Usage:  php tests/photo-sizes.php
+ * The listing card, the listing gallery and the photo viewer print core's photo sizes, and the viewer's
+ * script data carries the same. Runs the real views on real Shopclass core, with no database.
+ * Usage:  SHOPCLASS_CORE=/path/to/shopclass/ php tests/photo-sizes.php
  */
 
+$core = rtrim((string) (getenv('SHOPCLASS_CORE') ?: dirname(__DIR__, 2) . '/shopclass'), '/') . '/';
 $root = dirname(__DIR__);
 $fail = [];
 
-function osc_esc_html($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
-function __($s, $d = null) { return $s; }
-function _e($s, $d = null) { echo $s; }
-function storefront_icon($n, $s = 16, $c = '') { return ''; }
-function storefront_excerpt($t) { return $t; }
-function storefront_distance_search() { return false; }
-function osc_item_title() { return 'Bike "x"'; }
-function osc_premium_title() { return 'P'; }
-function osc_item_url() { return '/i/1'; }
-function osc_item_category() { return 'Cars'; }
-function osc_item_city() { return 'Town'; }
-function osc_item_region() { return ''; }
-function osc_item_country() { return ''; }
-function osc_item_pub_date() { return '2026-01-02 10:00:00'; }
-function osc_format_date($d) { return $d; }
-function osc_item_description() { return 'd'; }
-function osc_item_is_premium() { return false; }
-function osc_item_is_urgent() { return false; }
-function osc_item_is_highlighted() { return false; }
-function osc_price_enabled_at_items() { return false; }
-function osc_images_enabled_at_items() { return true; }
-function osc_has_item_resources() { return true; }
-function osc_resource_image(array $a = array()): string
+require_once $core . 'tests/lib/boot.php';
+
+function storefront_icon($name, $size = 16, $class = '')
 {
-    $GLOBALS['calls'][] = $a;
-    return '<img src="a.jpg" srcset="a-480.jpg 480w, a-960.jpg 960w" sizes="' . osc_esc_html($a['sizes'] ?? '') . '">';
+    return '';
 }
+
+function storefront_excerpt($text)
+{
+    return (string) $text;
+}
+
+function storefront_distance_search()
+{
+    return false;
+}
+
+$pin = static function (string $what, $want, $got) use (&$fail): void {
+    if ($want !== $got) {
+        $fail[] = $what . "\n    want " . json_encode($want) . "\n    got  " . json_encode($got);
+    }
+};
+/** Each <img> in $html as its attributes. */
+$imgs = static function (string $html): array {
+    $doc = new DOMDocument();
+    @$doc->loadHTML('<!DOCTYPE html><html><body>' . $html . '</body></html>');
+    $out = [];
+    foreach ($doc->getElementsByTagName('img') as $img) {
+        $a = [];
+        foreach ($img->attributes as $attr) {
+            $a[$attr->name] = $attr->value;
+        }
+        $out[] = $a;
+    }
+
+    return $out;
+};
+$widths = static fn (string $srcset): array => array_map(static fn (string $c): string => (string) preg_replace('/^.*\s/', '', trim($c)), explode(',', $srcset));
+
+foreach (['dimNormal' => '1600x1200', 'dimPreview' => '960x720', 'dimThumbnail' => '480x360', 'keep_original_image' => '1',
+    'force_aspect_image' => '1', 'enableField#images@items' => '1'] as $name => $value) {
+    osc_set_preference($name, $value);
+}
+$rows = [];
+foreach ([[4000, 3000], [300, 200]] as $i => [$w, $h]) {
+    $rows[] = ['pk_i_id' => (string) (10 + $i), 'fk_i_item_id' => '3', 's_name' => 'x', 's_extension' => 'jpg', 's_content_type' => 'image/jpeg',
+        's_path' => 'oc-content/uploads/0/', 's_storage' => 'local', 'i_width' => (string) $w, 'i_height' => (string) $h];
+}
+$title = 'Red "<b>" bike';
+View::getInstance()->_exportVariableToView('item', ['pk_i_id' => '3', 's_title' => $title, 'fk_i_category_id' => '1', 's_category_name' => 'Cars', 's_city' => 'Town', 'b_premium' => 0, 'dt_pub_date' => '2026-01-01 00:00:00',
+    'locale' => ['en_US' => ['s_title' => $title, 's_description' => '']]]);
+(new ReflectionProperty(\mindstellar\billing\ItemUpgradeStore::class, 'primed'))->setValue(null, [3 => []]);
+$resources = ItemResource::getInstance();
+(new ReflectionProperty($resources, 'primed'))->setValue($resources, [3 => $rows]);
+$base = osc_base_url() . 'oc-content/uploads/0/';
 
 $premium = false;
-$GLOBALS['calls'] = [];
 ob_start();
 include "$root/common/ad.php";
-$ad = ob_get_clean();
-if (strpos($ad, 'srcset="a-480.jpg 480w, a-960.jpg 960w"') === false) {
-    $fail[] = 'the card does not print the helper image';
-}
-if (empty($GLOBALS['calls'][0]['sizes'])) {
-    $fail[] = 'the card gives no sizes hint';
-}
+$card = $imgs(ob_get_clean())[0] ?? [];
+osc_reset_resources();
+$pin('the card picks from every size at its slot, with the size of its src', [['480w', '960w', '1600w', '4000w'], '(max-width: 760px) 50vw, 300px', $base . '10_preview.jpg', '960'],
+    [$widths($card['srcset'] ?? ''), $card['sizes'] ?? null, $card['src'] ?? null, $card['width'] ?? null]);
 
-$photos = [
-    ['thumb' => '<img src="t.jpg">', 'large' => 'p.jpg', 'srcset' => 'p-480.jpg 480w, p-960.jpg 960w', 'width' => 960, 'height' => 720, 'full' => 'f.jpg', 'dl' => ''],
-    ['thumb' => '<img src="t2.jpg">', 'large' => 'p2.jpg', 'srcset' => 'p2-480.jpg 480w', 'width' => 480, 'height' => 360, 'full' => 'f2.jpg', 'dl' => ''],
-];
+require "$root/common/item-photos.php";
 ob_start();
 include "$root/common/item-gallery.php";
-$html = ob_get_clean();
-$doc = new DOMDocument();
-@$doc->loadHTML('<?xml encoding="utf-8"?>' . $html);
-$x = new DOMXPath($doc);
-$stage = $x->query('//img[@data-gallery-stage]')->item(0);
-$back = $x->query('//img[@data-gallery-backdrop]')->item(0);
-$thumbs = $x->query('//button[@data-gallery-select]');
-if (!$stage || $stage->getAttribute('srcset') !== $photos[0]['srcset'] || $stage->getAttribute('width') !== '960') {
-    $fail[] = 'the stage should carry srcset and the real width';
-}
-if (!$back || $back->getAttribute('sizes') !== '64px') {
-    $fail[] = 'the backdrop should ask for the smallest size';
-}
-if ($thumbs->length !== 2 || $thumbs->item(1)->getAttribute('data-srcset') !== 'p2-480.jpg 480w') {
-    $fail[] = 'each thumb should carry its srcset for the swap';
-}
+$gallery = $imgs(ob_get_clean());
+$pin('the backdrop, the stage and one thumb per photo', 4, count($gallery));
+$pin('the backdrop asks for a tiny slot', [$base . '10_thumbnail.jpg', '64px', 'true'], [$gallery[0]['src'] ?? null, $gallery[0]['sizes'] ?? null, $gallery[0]['aria-hidden'] ?? null]);
+$pin('the stage lists every size and loads first', [['480w', '960w', '1600w', '4000w'], '960', '720', 'high', $title],
+    [$widths($gallery[1]['srcset'] ?? ''), $gallery[1]['width'] ?? null, $gallery[1]['height'] ?? null, $gallery[1]['fetchpriority'] ?? null, $gallery[1]['alt'] ?? null]);
+$pin('the stage is the one the script swaps', true, isset($gallery[1]['data-gallery-stage']));
+$pin('each thumb is its own photo at the thumb slot', [[$base . '10_thumbnail.jpg', '140px'], [$base . '11.jpg', '140px']],
+    [[$gallery[2]['src'] ?? null, $gallery[2]['sizes'] ?? null], [$gallery[3]['src'] ?? null, $gallery[3]['sizes'] ?? null]]);
 
 $can_contact = false;
 $is_owner = true;
 ob_start();
 include "$root/common/item-dialogs.php";
 $dialogs = ob_get_clean();
-if (!preg_match('~id="sf-gallery-data">(.*?)</script>~s', $dialogs, $m) || (json_decode($m[1], true)[1]['srcset'] ?? '') !== 'p2-480.jpg 480w') {
-    $fail[] = 'the gallery data should carry srcset';
-}
-
-if (!preg_match('/^Requires Shopclass:\s*7\.3\.0\s*$/m', (string) file_get_contents("$root/index.php"))) {
-    $fail[] = 'index.php should require Shopclass 7.3.0';
-}
+$box = array_values(array_filter($imgs($dialogs), static fn (array $a): bool => isset($a['data-lightbox-img'])))[0] ?? [];
+$pin('the viewer opens on the original and can pick a smaller size', [$base . '10_original.jpg', '4000w'], [$box['src'] ?? null, $widths($box['srcset'] ?? '')[3] ?? null]);
+preg_match('~id="sf-gallery-data">(.*?)</script>~s', $dialogs, $m);
+$data = (array) json_decode($m[1] ?? '[]', true);
+$pin('the script gets the keys Storefront\'s gallery reads', ['src', 'srcset', 'width', 'height', 'full', 'dl'], array_keys($data[0] ?? []));
+$pin('...with the stage\'s srcset', $gallery[1]['srcset'] ?? null, $data[0]['srcset'] ?? '');
+$pin('the title cannot close the script tag', false, str_contains($m[1] ?? '', '<b>'));
 
 if ($fail) {
     fwrite(STDERR, "FAIL\n  " . implode("\n  ", $fail) . "\n");

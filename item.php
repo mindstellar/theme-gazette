@@ -21,25 +21,7 @@ $price = match ($price_state) {
     default => '',
 };
 
-$photos = array();
-if (osc_images_enabled_at_items()) {
-    while (osc_has_item_resources()) {
-        $data = osc_resource_image_data(array('alt' => osc_item_title()));
-        if ($data === array()) {
-            continue;
-        }
-        $photos[] = array(
-            'thumb'  => osc_resource_image(array('src' => 'thumbnail', 'alt' => '', 'sizes' => '140px')),
-            'large'  => $data['src'],
-            'srcset' => $data['srcset'],
-            'width'  => $data['width'],
-            'height' => $data['height'],
-            'full'   => $data['full'],
-            'dl'     => osc_resource_download_url(),
-        );
-    }
-    osc_reset_resources();
-}
+require __DIR__ . '/common/item-photos.php';
 
 $location = storefront_location_line(array(
     osc_item_city_area(), osc_item_city(), osc_item_region(), osc_item_country(),
