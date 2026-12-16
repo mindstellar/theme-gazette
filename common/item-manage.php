@@ -24,6 +24,7 @@ if (osc_is_admin_user_logged_in()) {
     $admin_action = static function ($action, $label, $icon, $danger = false) use ($item_id) {
         ?>
         <form method="post" action="<?php echo osc_esc_html(osc_base_url(true)); ?>" class="sf-admin__form">
+            <?php echo gazette_language_field(); ?>
             <input type="hidden" name="route" value="storefront-item-admin" />
             <input type="hidden" name="id" value="<?php echo (int) $item_id; ?>" />
             <input type="hidden" name="admin_action" value="<?php echo osc_esc_html($action); ?>" />

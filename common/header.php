@@ -24,7 +24,7 @@ $preview = osc_customiser_preview();
 <a class="sf-skip" href="#sf-main"><?php _e('Skip to content', 'gazette'); ?></a>
 <header class="gz-mast" id="top">
     <div class="sf-container gz-bar">
-        <a class="gz-brand sf-logo" href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php echo storefront_logo(); ?></a>
+        <a class="gz-brand sf-logo" href="<?php echo osc_esc_html(gazette_home_url()); ?>"><?php echo storefront_logo(); ?></a>
         <?php gazette_menu('main', __('Main menu', 'gazette'), 'gz-nav'); ?>
         <div class="gz-actions">
             <?php if (!$preview) { ?>

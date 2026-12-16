@@ -20,7 +20,7 @@ if ($sf_footer_widgets !== '') { ?>
 <footer class="sf-footer">
     <div class="sf-container sf-footer__grid">
         <div class="sf-footer__brand">
-            <a class="sf-logo" href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php echo storefront_logo(); ?></a>
+            <a class="sf-logo" href="<?php echo osc_esc_html(gazette_home_url()); ?>"><?php echo storefront_logo(); ?></a>
             <?php $message = storefront_text_setting('footer_message', osc_page_description()); if ($message !== '') { ?>
                 <p class="sf-footer__tagline"><?php echo osc_esc_html($message); ?></p>
             <?php } ?>
