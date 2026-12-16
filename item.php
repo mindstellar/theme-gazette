@@ -46,7 +46,7 @@ $next = storefront_adjacent_item_url('next');
 $categories = storefront_item_category_path();
 ?>
 <div class="sf-crumbs gz-path">
-    <a href="<?php echo osc_esc_html(osc_base_url()); ?>"><?php _e('Home', 'storefront'); ?></a>
+    <a href="<?php echo osc_esc_html(gazette_home_url()); ?>"><?php _e('Home', 'storefront'); ?></a>
     <?php foreach ($categories as $category) { ?>
         <?php echo storefront_icon('chevron-right', 12); ?>
         <a href="<?php echo osc_esc_html($category['url']); ?>"><?php echo osc_esc_html($category['name']); ?></a>

@@ -7,6 +7,16 @@ defined('ABS_PATH') || exit;
 require_once __DIR__ . '/inc/customiser.php';
 require_once __DIR__ . '/inc/menus.php';
 
+function gazette_home_url(): string
+{
+    return function_exists('osc_home_url') ? osc_home_url() : osc_base_url();
+}
+
+function gazette_language_field(): string
+{
+    return function_exists('osc_language_field') ? osc_language_field() : '';
+}
+
 function gazette_setting(string $key, string $fallback): string
 {
     $value = osc_customiser_draft_value('gazette', $key) ?? osc_get_preference($key, 'gazette');
