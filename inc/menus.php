@@ -28,7 +28,7 @@ function storefront_menu_places(): void
             ['type' => 'link', 'url' => osc_user_dashboard_url(), 'label' => __('Dashboard', 'storefront')],
             ['type' => 'link', 'url' => osc_user_list_items_url(), 'label' => __('My listings', 'storefront')],
             ['type' => 'link', 'url' => osc_user_alerts_url(), 'label' => __('Alerts', 'storefront')],
-            ['type' => 'link', 'url' => osc_user_logout_url(), 'label' => __('Log out', 'storefront')],
+            ['type' => 'link', 'url' => osc_user_logout_url(), 'label' => __('Sign out', 'storefront')],
         ]],
         'footer' => ['label' => __('Footer', 'storefront'), 'depth' => 3],
         'social' => ['label' => __('Social', 'storefront'), 'depth' => 3],
