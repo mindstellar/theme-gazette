@@ -49,6 +49,6 @@ function storefront_post_intro($edit): string
     }
     $actor = \mindstellar\auth\Actor::visitor();
     return \mindstellar\listing\ListingPolicy::newListingStatus($actor) === 'INACTIVE'
-        ? __('Fill in the details below. We e-mail you a link to confirm your listing before it goes live.', 'storefront')
+        ? __('Fill in the details below. We email you a link to confirm your listing before it goes live.', 'storefront')
         : '';
 }
