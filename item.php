@@ -21,18 +21,7 @@ $price = match ($price_state) {
     default => '',
 };
 
-$photos = array();
-if (osc_images_enabled_at_items()) {
-    while (osc_has_item_resources()) {
-        $photos[] = array(
-            'thumb' => osc_resource_thumbnail_url(),
-            'large' => osc_resource_preview_url(),
-            'full'  => osc_resource_url(),
-            'dl'    => osc_resource_download_url(),
-        );
-    }
-    osc_reset_resources();
-}
+require __DIR__ . '/common/item-photos.php';
 
 $location = storefront_location_line(array(
     osc_item_city_area(), osc_item_city(), osc_item_region(), osc_item_country(),

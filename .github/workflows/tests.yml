@@ -1,0 +1,45 @@
+name: Tests
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { line: '7.2', branch: release/7.2 }
+          - { line: '7.3', branch: develop }
+    name: Shopclass ${{ matrix.line }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Test against the latest stable release of the line, or its branch until then.
+      - name: Pick the Shopclass version
+        id: core
+        run: |
+          ref="$(git ls-remote --tags --refs https://github.com/mindstellar/shopclass | awk -F/ -v l='${{ matrix.line }}.' 'index($3, l) == 1 && substr($3, length(l) + 1) ~ /^[0-9]+$/ {print $3}' | sort -V | tail -n1)"
+          echo "ref=${ref:-${{ matrix.branch }}}" >> "$GITHUB_OUTPUT"
+
+      - name: Check out Shopclass
+        uses: actions/checkout@v7
+        with:
+          repository: mindstellar/shopclass
+          ref: ${{ steps.core.outputs.ref }}
+          path: core
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring
+
+      - name: Install Shopclass dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --working-dir=core
+
+      - name: Run tests
+        env:
+          SHOPCLASS_CORE: ${{ github.workspace }}/core/
+        run: for t in tests/*.php; do php "$t" || exit 1; done
