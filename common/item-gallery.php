@@ -19,6 +19,7 @@
 
         <?php if (count($photos) > 1) { ?>
         <ul class="sf-gallery__thumbs">
+            <?php // data-large is for the gallery script of Storefront 2.8.0 and older. ?>
             <?php foreach ($photos as $i => $p) { ?>
             <li>
                 <button type="button" class="sf-gallery__thumb"

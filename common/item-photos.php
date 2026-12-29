@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// $photos: core's gazette_photo_data() per photo of the listing, plus its row and download link.
+// $photos: gazette_photo_data() per photo of the listing, plus its row and download link.
 $photos = array();
 if (osc_images_enabled_at_items()) {
     while (osc_has_item_resources()) {

@@ -18,6 +18,12 @@ $fail = [];
 require_once $core . 'tests/lib/boot.php';
 require_once $root . '/inc/photo.php';
 
+// The gallery script that swaps photo sizes came with this Storefront function.
+function storefront_photo(): string
+{
+    return '';
+}
+
 function storefront_icon($name, $size = 16, $class = '')
 {
     return '';
