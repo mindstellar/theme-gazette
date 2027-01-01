@@ -500,16 +500,22 @@
 
 .gazette .sf-post > h1 { font-weight: 550; letter-spacing: -.025em; }
 .gazette .sf-post .oe-item-form__legend,
-.gazette .sf-post .oe-item-field--photos > .oe-item-field__label {
+.gazette .sf-post .meta-section-title {
     box-sizing: border-box;
     width: 100%;
     margin-block: 0 1rem;
-    padding-block-start: .8rem;
+    padding-block: .8rem 0;
+    border: 0;
     border-top: 1px solid var(--color-divider);
     font: 580 1.35rem/1.25 var(--type);
 }
 .gazette .sf-post .oe-item-form__group { margin-block-start: 2rem; }
-.gazette .sf-post .oe-item-field--photos { margin-block-start: 2rem; }
+.gazette .sf-post .meta-section { margin-block-start: 2rem; }
+/* Storefront's two-column grid adds its own gap around the section. */
+@media (min-width: 641px) {
+    .gazette .sf-post .meta-section { margin-block-start: .5rem; }
+    .gazette .sf-post .meta-section-title { margin-block-end: 0; }
+}
 .gazette .sf-post .sf-form__actions { border-top: 3px double var(--ink); padding-block-start: 1rem; }
 .gazette .sf-post .sf-form__actions button { font-family: var(--font-body); }
 
